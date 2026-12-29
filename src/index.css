@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FFFDF7;
+  --color-soft-pink: #EBC9CE;
+  --color-dusty-rose: #B77B85;
+  --color-sage: #9BA88C;
+  --color-sage-deep: #6C785E;
+  --color-gold: #C5A46D;
+  --color-gold-deep: #9A7B47;
+  --color-maroon: #702D40;
+  --color-maroon-soft: #8A4558;
+  --color-beige: #EDE3D5;
+  --color-ink: #3E272B;
+  --color-ink-muted: #6B5357;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
+  --font-hindi-display: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+  --font-hindi-body: "Noto Serif Devanagari", "Tiro Devanagari Hindi", serif;
+  --font-sans: "Poppins", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #FFFDF7;
+    color: #3E272B;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FFFDF7;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Subtle cotton paper watercolor grain overlay */
+.paper-texture {
+  background-image:
+    radial-gradient(ellipse at 12% 18%, rgba(235, 201, 206, 0.22) 0%, transparent 50%),
+    radial-gradient(ellipse at 88% 82%, rgba(155, 168, 140, 0.18) 0%, transparent 52%),
+    radial-gradient(ellipse at 50% 50%, rgba(255, 253, 247, 0.92) 0%, rgba(237, 227, 213, 0.35) 100%);
+}
+
+.paper-frame {
+  background: linear-gradient(180deg, rgba(255, 253, 247, 0.98) 0%, rgba(251, 246, 238, 0.98) 100%);
+  box-shadow: 0 24px 60px -28px rgba(112, 45, 64, 0.18), 0 4px 16px -6px rgba(197, 164, 109, 0.16);
+}
+
+/* Ornate double-hairline frame for printed-card elegance */
+.royal-border {
+  position: relative;
+  border: 1px solid rgba(197, 164, 109, 0.55);
+}
+
+.royal-border::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(197, 164, 109, 0.32);
+  pointer-events: none;
+}
+
+/* Blend light ivory illustration backgrounds seamlessly into stationery */
+.illustration-blend {
+  mix-blend-mode: multiply;
+}
+
+/* Floating flower petals keyframes (compositor-only) */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) rotateX(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 60px), 108vh, 0) rotate(var(--spin, 340deg)) rotateX(180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes goldFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0.18;
+  }
+  50% {
+    transform: translate3d(var(--g-x, 8px), var(--g-y, -18px), 0) scale(1.15);
+    opacity: 0.6;
+  }
+}
+
+@keyframes gentleBounce {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+@keyframes equalizerBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-petal {
+  animation: petalFall var(--duration, 16s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-gold-mote {
+  animation: goldFloat var(--duration, 8s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-gentle-bounce {
+  animation: gentleBounce 2.6s ease-in-out infinite;
+}
+
+.animate-eq-bar {
+  transform-origin: bottom center;
+  animation: equalizerBar 0.9s ease-in-out infinite;
+}
+
+/* 3D envelope perspective utilities */
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-petal,
+  .animate-gold-mote,
+  .animate-gentle-bounce,
+  .animate-eq-bar {
+    animation: none !important;
+  }
+}
